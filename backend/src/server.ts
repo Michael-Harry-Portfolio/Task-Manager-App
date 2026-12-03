@@ -1,19 +1,21 @@
-import "dotenv/config";
+import dotenv from "dotenv";
+dotenv.config();
 import express from "express";
+import cors from 'cors';
 import { testDatabaseConnection } from "./db/database";
 import authRoutes from "./routes/auth.routes";
 import taskRoutes from "./routes/task.routes";
 import subtaskRoutes from "./routes/subtasks.routes";   
-
-
+import focusSessionRoutes from "./routes/focus-sessions.router";
 const app = express();
 
 const PORT = 3000;
-
+app.use(cors());
 app.use(express.json());
 app.use("/api/tasks", taskRoutes);
 app.use("/api/tasks", subtaskRoutes);
 app.use("/api/auth", authRoutes);
+app.use("/api/focus-sessions", focusSessionRoutes);
 app.get("/", (req, res) => {
   res.json({
     message: "Task Manager API is running",
@@ -41,3 +43,4 @@ app.get("/api/test-db", async (req, res) => {
 app.listen(PORT, () => {
   console.log(`Server running on http://localhost:${PORT}`);
 });
+

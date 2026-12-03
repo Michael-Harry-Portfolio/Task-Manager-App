@@ -117,3 +117,21 @@ CREATE TABLE task_preferences (
     CONSTRAINT check_default_priority
         CHECK (default_priority IN ('low', 'medium', 'high'))
 );
+
+CREATE TABLE focus_sessions (
+    id UUID PRIMARY KEY DEFAULT gen_random_uuid(), -- unique identifier for each session
+    user_id UUID NOT NULL, -- identifies the user who completed it 
+    focus_minutes INTEGER NOT NULL, -- records the completed focus duration 
+    completed_at TIMESTAMP WITH TIME ZONE DEFAULT CURRENT_TIMESTAMP, -- records when the session finished
+    
+
+    CONSTRAINT fk_focus_sessions_user
+        FOREIGN KEY (user_id) -- ensures that sessions belong to actual users
+        REFERENCES users(id) 
+
+    CONSTRAINT check_focus_minutes
+        CHECK (focus_minutes BETWEEN 1 AND 120)
+
+);
+
+CREATE INDEX idx_focus_sessions_user_completed ON focus_sessions(user_id, completed_at);

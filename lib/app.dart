@@ -1,6 +1,7 @@
 
 import 'package:flutter/material.dart';
 import 'package:task_manager_app/core/theme/app_theme.dart';
+import 'package:task_manager_app/features/auth/screens/auth_gate.dart';
 
 class TaskManagerApp extends StatelessWidget {
   const TaskManagerApp({super.key});
@@ -11,11 +12,7 @@ class TaskManagerApp extends StatelessWidget {
       title: 'Task Manager',
       debugShowCheckedModeBanner: false,
       theme: AppTheme.lightTheme,
-      home: const Scaffold(
-        body: Center(
-          child: Text('Task Manager'),
-        ),
-      ),
-    );
+      home: const AuthGate(), 
+      );
   }
 }
